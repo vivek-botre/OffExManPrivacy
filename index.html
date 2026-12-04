@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for OffExMan, an offline personal finance tracker.">
+  <title>Privacy Policy | OffExMan</title>
+  <style>
+    :root {
+      --ink: #172126;
+      --muted: #5e6b70;
+      --paper: #f6f3ec;
+      --panel: #fffdf8;
+      --line: #d9d5ca;
+      --accent: #176b63;
+      --accent-soft: #dceee9;
+      --warning: #8a4d1c;
+      --max-width: 980px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+    }
+    header {
+      padding: 4.5rem 1.25rem 3.5rem;
+      color: #f7f4ec;
+      background: var(--ink);
+      border-bottom: 7px solid var(--accent);
+    }
+    .header-inner, main, footer {
+      width: min(calc(100% - 2.5rem), var(--max-width));
+      margin: 0 auto;
+    }
+    .eyebrow {
+      margin: 0 0 .7rem;
+      color: #8ed2c4;
+      font: 700 .78rem/1.2 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2 {
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(2.5rem, 6vw, 5.2rem); }
+    .lede { max-width: 650px; margin: 1.35rem 0 0; color: #d9e4e0; font-size: 1.16rem; }
+    main { padding: 3rem 0 5rem; }
+    .notice {
+      margin-bottom: 2.5rem;
+      padding: 1.2rem 1.35rem;
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+    }
+    .notice strong { display: block; margin-bottom: .25rem; }
+    section {
+      padding: 1.9rem 0;
+      border-top: 1px solid var(--line);
+    }
+    h2 { margin: 0 0 .75rem; font-size: 1.75rem; }
+    h3 { margin: 1.5rem 0 .35rem; font: 700 1rem/1.3 Arial, sans-serif; }
+    p, ul { max-width: 760px; }
+    ul { padding-left: 1.25rem; }
+    li + li { margin-top: .45rem; }
+    a { color: var(--accent); font-weight: 700; }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin: 1.5rem 0 0;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+    .fact { padding: 1.1rem; background: var(--panel); }
+    .fact strong { display: block; color: var(--accent); font: 700 .78rem/1.2 Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+    .fact span { display: block; margin-top: .45rem; }
+    .caution { color: var(--warning); }
+    footer {
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    @media (max-width: 680px) {
+      header { padding-top: 3.2rem; }
+      .facts { grid-template-columns: 1fr; }
+      main { padding-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <p class="eyebrow">OffExMan · Privacy Policy</p>
+      <h1>Your financial data stays in your hands.</h1>
+      <p class="lede">OffExMan is an offline personal finance tracker. This policy explains what the app can access, where it stores information, and what happens when you choose to back it up or export it.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="notice">
+      <strong>Short version</strong>
+      OffExMan does not require an account and does not send your data to our servers. It has no internet permission, analytics, advertising, or cloud-sync service. Optional SMS and clipboard features are processed on your device.
+    </div>
+
+    <section>
+      <h2>1. Who this policy covers</h2>
+      <p>This Privacy Policy applies to the OffExMan Android application (the “App”). It was last updated on November 14, 2026.</p>
+      <p>For privacy questions, use the developer contact email shown on the OffExMan Google Play listing. That listing is the current contact point for the person or organization publishing the App.</p>
+    </section>
+
+    <section>
+      <h2>2. Information the App handles</h2>
+      <div class="facts">
+        <div class="fact"><strong>Financial records</strong><span>Expenses, income, transfers, accounts, categories, tags, notes, and related settings you enter.</span></div>
+        <div class="fact"><strong>Optional SMS data</strong><span>Transaction messages, sender details, merchant details, and capture metadata when SMS capture is enabled.</span></div>
+        <div class="fact"><strong>Optional clipboard data</strong><span>Plain-text clipboard content checked in the foreground when clipboard detection is enabled.</span></div>
+      </div>
+      <h3>SMS capture</h3>
+      <p>If you enable automatic SMS capture and grant Android’s <code>RECEIVE_SMS</code> permission, the App receives newly delivered SMS messages so it can identify supported financial transactions. It does not request <code>READ_SMS</code> and does not scan your existing SMS inbox.</p>
+      <p>The evidence parser is intended to ignore OTPs, promotions, offers, and other non-transaction messages. If evidence is unclear or conflicting, the App stores that message and its sender locally in a pending-review list instead of changing transaction records or balances. A local notification may show the number of messages waiting for review, but it does not include their text.</p>
+      <p>If you add a pending message as an expense or income, the original message text may be stored with the resulting record as its source, together with sender, merchant, account-tail, and capture-time metadata. The App also saves a sender-scoped, masked format based on the message and your chosen direction, so a future match can be captured without another parser update. The format masks amounts, numeric identifiers, links, and contact handles, but may retain static message wording such as a merchant name. It does not store the original message body. You can inspect and remove these formats in Settings. If you ignore a message, the pending-review row is marked handled and its message text and sender are cleared; no format is learned.</p>
+      <h3>Clipboard and shared text</h3>
+      <p>Clipboard detection is off by default and can be enabled in Settings. When enabled, the App checks the clipboard only while it is open or returns to the foreground, first checking whether the clipboard content is new. It reads plain text to look for a supported transaction and does not retain arbitrary clipboard content unless you choose to add a recognized transaction.</p>
+      <p>You may also explicitly share plain text into the App. This is a user-initiated action and does not require clipboard access.</p>
+    </section>
+
+    <section>
+      <h2>3. How information is used</h2>
+      <ul>
+        <li>To create, display, search, categorize, summarize, and calculate the financial records you manage.</li>
+        <li>To parse supported transaction SMS messages, prevent duplicate captures, and let you review messages whose transaction evidence is unclear.</li>
+        <li>To provide local import, export, and backup features that you start or configure.</li>
+        <li>To remember local preferences, such as whether SMS or clipboard detection is enabled.</li>
+      </ul>
+      <p>OffExMan does not use your information for advertising, profiling, selling, or automated decisions about you.</p>
+    </section>
+
+    <section>
+      <h2>4. Where information is stored and shared</h2>
+      <p>App data is stored locally in the App’s private storage and local database on your Android device. The App does not include an internet permission, remote API, account system, analytics service, advertising SDK, or crash-reporting service. We do not receive your financial records, SMS content, or clipboard content.</p>
+      <p>The Android operating system may include app data in device backup or device-transfer services according to your device and Google/Android backup settings. The App also supports backups and CSV exports that you explicitly create or configure.</p>
+      <p class="caution"><strong>Important:</strong> If you choose a shared, removable, or cloud-backed folder as a backup destination, the resulting database snapshot or CSV file is controlled by that destination and its provider. Those copies may contain financial records and, for CSV exports, source SMS text. Review the destination’s privacy terms and delete exported or backed-up copies when they are no longer needed.</p>
+    </section>
+
+    <section>
+      <h2>5. Retention and deletion</h2>
+      <p>Local records remain on your device until you edit or delete them, clear the App’s storage, or uninstall the App. Pending SMS messages remain in the local review list until you add or ignore them; after either action, the pending copy of the message text and sender is cleared. An accepted message may remain as source text on its resulting transaction record. Learned masked SMS formats remain until you remove them in Settings, clear the App’s storage, or uninstall the App. Internal app-private backup snapshots are removed with the App’s private storage when Android removes that storage.</p>
+      <p>Copies written to a folder you selected, shared files, cloud-backed files, and device backups are separate copies. You must delete those copies through the relevant file manager, storage provider, or Android backup settings.</p>
+      <p>Because there is no OffExMan account or server database, there is no remote profile to close and no server-side personal data for us to delete.</p>
+    </section>
+
+    <section>
+      <h2>6. Security</h2>
+      <p>The App is designed for local, offline use and keeps its working data in Android app storage. No method of storage is completely risk-free. Protect your device with a screen lock, avoid placing exports in untrusted locations, and treat raw database backups and CSV files as sensitive financial documents.</p>
+    </section>
+
+    <section>
+      <h2>7. Your choices</h2>
+      <ul>
+        <li>Do not grant <code>RECEIVE_SMS</code>, or turn off SMS capture in Settings, to prevent live SMS processing.</li>
+        <li>Leave clipboard detection disabled, or turn it off in Settings, to prevent foreground clipboard checks.</li>
+        <li>Inspect and remove learned SMS formats in Settings to stop future automatic matches for those formats.</li>
+        <li>Use the App without SMS or clipboard features and enter records manually.</li>
+        <li>Choose whether to create exports, local backups, or backups to an external folder.</li>
+        <li>Delete records and backup/export copies that you no longer need.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Children</h2>
+      <p>OffExMan is a general personal finance tool and is not directed to children under 13. We do not knowingly collect personal information from children through a server or account system.</p>
+    </section>
+
+    <section>
+      <h2>9. Changes to this policy</h2>
+      <p>If the App’s data practices change, this page will be updated and the “last updated” date will change. Continued use of the App after an update means the revised policy applies to future use.</p>
+    </section>
+  </main>
+
+  <footer>
+    OffExMan · Privacy Policy · Last updated November 14, 2026
+  </footer>
+</body>
+</html>
