@@ -7,15 +7,54 @@
   <title>Privacy Policy | OffExMan</title>
   <style>
     :root {
+      color-scheme: light;
       --ink: #172126;
       --muted: #5e6b70;
       --paper: #f6f3ec;
       --panel: #fffdf8;
       --line: #d9d5ca;
+      --header-background: #172126;
+      --header-foreground: #f7f4ec;
+      --header-muted: #d9e4e0;
+      --eyebrow: #8ed2c4;
       --accent: #176b63;
       --accent-soft: #dceee9;
       --warning: #8a4d1c;
       --max-width: 980px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e7eceb;
+      --muted: #a9b5b3;
+      --paper: #101716;
+      --panel: #192321;
+      --line: #36413e;
+      --header-background: #080f0e;
+      --header-foreground: #f7f4ec;
+      --header-muted: #c5d1ce;
+      --eyebrow: #8ed2c4;
+      --accent: #7bc5b4;
+      --accent-soft: #1d3832;
+      --warning: #f0b37e;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --ink: #e7eceb;
+        --muted: #a9b5b3;
+        --paper: #101716;
+        --panel: #192321;
+        --line: #36413e;
+        --header-background: #080f0e;
+        --header-foreground: #f7f4ec;
+        --header-muted: #c5d1ce;
+        --eyebrow: #8ed2c4;
+        --accent: #7bc5b4;
+        --accent-soft: #1d3832;
+        --warning: #f0b37e;
+      }
     }
 
     * { box-sizing: border-box; }
@@ -29,8 +68,8 @@
     }
     header {
       padding: 4.5rem 1.25rem 3.5rem;
-      color: #f7f4ec;
-      background: var(--ink);
+      color: var(--header-foreground);
+      background: var(--header-background);
       border-bottom: 7px solid var(--accent);
     }
     .header-inner, main, footer {
@@ -39,7 +78,7 @@
     }
     .eyebrow {
       margin: 0 0 .7rem;
-      color: #8ed2c4;
+      color: var(--eyebrow);
       font: 700 .78rem/1.2 Arial, sans-serif;
       letter-spacing: .16em;
       text-transform: uppercase;
@@ -50,7 +89,7 @@
       letter-spacing: 0;
     }
     h1 { max-width: 700px; margin: 0; font-size: clamp(2.5rem, 6vw, 5.2rem); }
-    .lede { max-width: 650px; margin: 1.35rem 0 0; color: #d9e4e0; font-size: 1.16rem; }
+    .lede { max-width: 650px; margin: 1.35rem 0 0; color: var(--header-muted); font-size: 1.16rem; }
     main { padding: 3rem 0 5rem; }
     .notice {
       margin-bottom: 2.5rem;
@@ -82,9 +121,84 @@
     .fact span { display: block; margin-top: .45rem; }
     .caution { color: var(--warning); }
     footer {
-      padding: 1.5rem 0 3rem;
+      padding: 1.5rem 0 6rem;
       color: var(--muted);
       font-size: .95rem;
+    }
+    .theme-toggle {
+      --toggle-width: clamp(136px, 42vw, 152px);
+      --thumb-size: clamp(44px, 14vw, 50px);
+      --thumb-travel: calc(var(--toggle-width) - var(--thumb-size) - 12px);
+      position: fixed;
+      z-index: 10;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      right: clamp(12px, 4vw, 24px);
+      width: var(--toggle-width);
+      height: clamp(52px, 16vw, 60px);
+      padding: 5px;
+      border: 1px solid #b7bfce;
+      border-radius: 999px;
+      color: #5e687d;
+      background: #e4e8f0;
+      box-shadow: inset 0 2px 6px rgb(20 26 40 / 15%), 0 3px 14px rgb(0 0 0 / 22%);
+      cursor: pointer;
+    }
+    .theme-toggle[aria-pressed="true"] {
+      border-color: #4b5368;
+      color: #c1c8d8;
+      background: #262c3c;
+    }
+    .theme-toggle__label {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      width: calc(100% - var(--thumb-size) - 27px);
+      transform: translateY(-50%);
+      font: 800 clamp(.62rem, 2.6vw, .74rem)/1.05 Arial, sans-serif;
+      letter-spacing: .06em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .theme-toggle[aria-pressed="true"] .theme-toggle__label {
+      right: auto;
+      left: 9px;
+    }
+    .theme-toggle__thumb {
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      display: grid;
+      width: var(--thumb-size);
+      height: var(--thumb-size);
+      place-items: center;
+      border-radius: 50%;
+      color: #69738a;
+      background: #fbfcff;
+      box-shadow: 0 2px 7px rgb(20 26 40 / 28%);
+      transform: translateY(-50%);
+      transition: transform .24s ease, color .24s ease, background .24s ease;
+    }
+    .theme-toggle[aria-pressed="true"] .theme-toggle__thumb {
+      transform: translate(var(--thumb-travel), -50%);
+      color: #f0f3fb;
+      background: #58627c;
+    }
+    .theme-toggle__thumb svg {
+      width: clamp(26px, 8vw, 30px);
+      height: clamp(26px, 8vw, 30px);
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.7;
+    }
+    .theme-toggle__moon { display: none; }
+    .theme-toggle[aria-pressed="true"] .theme-toggle__sun { display: none; }
+    .theme-toggle[aria-pressed="true"] .theme-toggle__moon { display: block; }
+    .theme-toggle:hover { filter: brightness(1.04); }
+    .theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle__thumb { transition: none; }
     }
     @media (max-width: 680px) {
       header { padding-top: 3.2rem; }
@@ -186,5 +300,51 @@
   <footer>
     OffExMan · Privacy Policy · Last updated November 14, 2026
   </footer>
+  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+    <span class="theme-toggle__label" aria-hidden="true">Light mode</span>
+    <span class="theme-toggle__thumb" aria-hidden="true">
+      <svg class="theme-toggle__sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.5"></circle>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+      </svg>
+      <svg class="theme-toggle__moon" viewBox="0 0 24 24">
+        <path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z"></path>
+        <path d="M17 3v3m-1.5-1.5h3M20 9v2m-1-1h2"></path>
+      </svg>
+    </span>
+  </button>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const toggle = document.getElementById("theme-toggle");
+      const label = toggle.querySelector(".theme-toggle__label");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+      function currentTheme() {
+        return root.dataset.theme || (systemTheme.matches ? "dark" : "light");
+      }
+
+      function updateToggle() {
+        const isDark = currentTheme() === "dark";
+        toggle.setAttribute("aria-pressed", String(isDark));
+        toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        label.textContent = isDark ? "Dark mode" : "Light mode";
+      }
+
+      toggle.addEventListener("click", () => {
+        const theme = currentTheme() === "dark" ? "light" : "dark";
+        root.dataset.theme = theme;
+        updateToggle();
+      });
+
+      systemTheme.addEventListener("change", () => {
+        if (!root.dataset.theme) {
+          updateToggle();
+        }
+      });
+
+      updateToggle();
+    })();
+  </script>
 </body>
 </html>

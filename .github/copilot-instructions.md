@@ -14,6 +14,7 @@
 ## Policy and presentation conventions
 
 - Keep the page semantic and self-contained. Preserve the existing heading/section structure, inline CSS variables, and responsive layout.
+- Follow `prefers-color-scheme` by default. The responsive, fixed bottom-right theme toggle is a temporary override for the current page view; do not persist the choice or add browser storage. Keep footer content clear of the floating control.
 - The policy covers locally stored financial records, optional SMS capture, optional foreground clipboard checks, backups/exports, retention, and user choices. Keep claims consistent across these topics and do not invent data practices or legal details.
 - If an edit depends on app behavior that is not established by the policy or user-provided facts, ask for confirmation before stating it as fact.
 - The last-updated date appears in both the policy body and footer. Keep them synchronized, and change them only when policy content changes.
