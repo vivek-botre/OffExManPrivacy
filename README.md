@@ -4,4 +4,4 @@ This repository hosts the privacy policy for the [OffExMan Android app](https://
 
 **Published policy:** <https://vivek-botre.github.io/OffExManPrivacy/>
 
-The site is deployed to GitHub Pages from `index.html` whenever changes are pushed to `main`. The policy source in the app repository is [`docs/privacy-policy.html`](https://github.com/vivek-botre/OffExMan/blob/main/docs/privacy-policy.html); keep the hosted copy in this repository in sync when updating the policy.
+GitHub Pages publishes the repository root from the `main` branch. Update `index.html` here to change the hosted policy. The policy source in the app repository is [`docs/privacy-policy.html`](https://github.com/vivek-botre/OffExMan/blob/main/docs/privacy-policy.html); keep the hosted copy in this repository in sync when updating the policy.
